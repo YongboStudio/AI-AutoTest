@@ -1,0 +1,11 @@
+{
+  "recommendations": [
+    "ms-python.black-formatter",
+    "dracula-theme.theme-dracula",
+    "ms-python.isort",
+    "esbenp.prettier-vscode",
+    "alefragnani.project-manager",
+    "ms-python.python",
+    "ms-python.debugpy"
+  ]
+}

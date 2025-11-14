@@ -1,0 +1,93 @@
+{
+  "report_id": "report_20231114_150000",
+  "test_case": {
+    "title": "用户登录功能测试",
+    "description": "验证用户能够使用正确的用户名和密码成功登录系统",
+    "file_path": "project_autotest/testcases/01_user_login_test.txt"
+  },
+  "generated_script": {
+    "file_path": "project_autotest/output/generated_tests/test_20231114_150000.robot",
+    "generation_time": "2023-11-14T15:00:05Z",
+    "lines_of_code": 45
+  },
+  "execution_results": [
+    {
+      "attempt": 1,
+      "status": "FAIL",
+      "start_time": "2023-11-14T15:00:10Z",
+      "end_time": "2023-11-14T15:00:25Z",
+      "duration": 15.32,
+      "error_message": "Element 'id:login-button' not found",
+      "failure_analysis": {
+        "error_type": "element_error",
+        "root_cause": "登录按钮的定位器不正确",
+        "recommended_actions": [
+          "更新元素定位器为正确的ID",
+          "检查页面是否已完全加载"
+        ]
+      }
+    },
+    {
+      "attempt": 2,
+      "status": "PASS",
+      "start_time": "2023-11-14T15:00:30Z",
+      "end_time": "2023-11-14T15:00:42Z",
+      "duration": 12.18,
+      "repair_actions": [
+        {
+          "strategy": "element_locator_fix",
+          "line_number": 28,
+          "old_content": "Click Button    id:login-button",
+          "new_content": "Click Button    id:btn-login",
+          "explanation": "修正登录按钮的定位器"
+        }
+      ]
+    }
+  ],
+  "final_status": "PASS",
+  "total_attempts": 2,
+  "total_duration": 27.50,
+  "statistics": {
+    "test_cases_count": 1,
+    "passed_count": 1,
+    "failed_count": 0,
+    "success_rate": 100.0,
+    "return_code": 0
+  },
+  "resources_used": {
+    "api_documents": [
+      {
+        "file_path": "project_autotest/api_docs/user_api.json",
+        "format": "json",
+        "endpoints_count": 4
+      }
+    ],
+    "keyword_libraries": [
+      {
+        "file_path": "project_autotest/keywords/web_keywords.robot",
+        "library_type": "robot",
+        "keywords_count": 15
+      },
+      {
+        "file_path": "project_autotest/keywords/common_keywords.robot",
+        "library_type": "robot",
+        "keywords_count": 20
+      }
+    ]
+  },
+  "ai_model_usage": {
+    "script_generation_calls": 1,
+    "failure_analysis_calls": 1,
+    "repair_suggestion_calls": 1,
+    "total_calls": 3,
+    "total_tokens": 2450
+  },
+  "logs": {
+    "main_agent_log": "project_autotest/output/logs/main_agent.log",
+    "execution_agent_log": "project_autotest/output/logs/execution_agent.log",
+    "analysis_agent_log": "project_autotest/output/logs/analysis_agent.log",
+    "repair_agent_log": "project_autotest/output/logs/repair_agent.log"
+  },
+  "report_generated_at": "2023-11-14T15:00:45Z",
+  "system_version": "1.0.0"
+}

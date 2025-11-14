@@ -1,0 +1,81 @@
+# Robot Test Automation Agent - 示例项目配置
+
+system:
+  # 项目路径（相对于主程序运行目录）
+  project_path: "./project_autotest"
+  
+  # 输出目录
+  output_dir: "./project_autotest/output"
+  
+  # 日志级别: DEBUG, INFO, WARNING, ERROR
+  log_level: "INFO"
+  
+  # 最大重试次数
+  max_retry_attempts: 3
+
+ai_model:
+  # AI模型API地址
+  api_url: "https://ark.cn-beijing.volces.com/v1/chat/completions"
+  
+  # API Key（从环境变量读取）
+  api_key: "${AI_MODEL_API_KEY}"
+  
+  # 模型名称
+  model: "default"
+  
+  # 请求超时时间（秒）
+  timeout: 30
+  
+  # 最大重试次数
+  max_retries: 3
+
+resource_manager:
+  # API文档扫描模式
+  api_doc_patterns:
+    - "api_docs/**/*.json"
+    - "api_docs/**/*.yaml"
+    - "api_docs/**/*.yml"
+    - "api_docs/**/*.md"
+  
+  # 关键字库扫描模式
+  keyword_patterns:
+    - "keywords/**/*.robot"
+    - "keywords/**/*.py"
+  
+  # 启用资源缓存
+  cache_enabled: true
+  
+  # 缓存过期时间（秒）
+  cache_ttl: 3600
+
+execution:
+  # Robot Framework执行选项
+  robot_options:
+    - "--outputdir"
+    - "./project_autotest/output/robot_output"
+    - "--loglevel"
+    - "DEBUG"
+    - "--report"
+    - "report.html"
+    - "--log"
+    - "log.html"
+
+message_bus:
+  # 消息总线类型: in_memory, redis, rabbitmq
+  type: "in_memory"
+  
+  # 任务队列大小
+  queue_size: 100
+
+logging:
+  # 各Agent日志文件路径
+  main_agent_log: "./project_autotest/output/logs/main_agent.log"
+  execution_agent_log: "./project_autotest/output/logs/execution_agent.log"
+  analysis_agent_log: "./project_autotest/output/logs/analysis_agent.log"
+  repair_agent_log: "./project_autotest/output/logs/repair_agent.log"
+  
+  # 日志轮转: daily, weekly, size
+  rotation: "daily"
+  
+  # 日志保留天数
+  retention_days: 30

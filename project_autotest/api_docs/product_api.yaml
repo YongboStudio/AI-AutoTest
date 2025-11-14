@@ -1,0 +1,285 @@
+openapi: 3.0.0
+info:
+  title: Product API
+  version: 1.0.0
+  description: 商品管理相关API接口
+
+servers:
+  - url: http://api.example.com
+    description: 开发环境
+
+paths:
+  /api/products/search:
+    get:
+      summary: 搜索商品
+      description: 根据关键词搜索商品
+      parameters:
+        - name: keyword
+          in: query
+          required: true
+          schema:
+            type: string
+          description: 搜索关键词
+          example: 手机
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+          description: 页码
+        - name: page_size
+          in: query
+          schema:
+            type: integer
+            default: 20
+          description: 每页数量
+        - name: sort_by
+          in: query
+          schema:
+            type: string
+            enum: [relevance, price_asc, price_desc, newest]
+            default: relevance
+          description: 排序方式
+      responses:
+        '200':
+          description: 搜索成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total:
+                    type: integer
+                    description: 总结果数
+                    example: 156
+                  page:
+                    type: integer
+                    example: 1
+                  page_size:
+                    type: integer
+                    example: 20
+                  products:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        product_id:
+                          type: integer
+                          example: 1001
+                        name:
+                          type: string
+                          example: iPhone 15 Pro
+                        price:
+                          type: number
+                          format: float
+                          example: 7999.00
+                        category:
+                          type: string
+                          example: 手机
+                        image_url:
+                          type: string
+                          example: http://example.com/images/iphone15.jpg
+                        stock:
+                          type: integer
+                          example: 50
+        '400':
+          description: 请求参数错误
+
+  /api/products/{product_id}:
+    get:
+      summary: 获取商品详情
+      description: 根据商品ID获取商品详细信息
+      parameters:
+        - name: product_id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: 商品ID
+          example: 1001
+      responses:
+        '200':
+          description: 查询成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  product_id:
+                    type: integer
+                    example: 1001
+                  name:
+                    type: string
+                    example: iPhone 15 Pro
+                  description:
+                    type: string
+                    example: 最新款iPhone，配备A17 Pro芯片
+                  price:
+                    type: number
+                    format: float
+                    example: 7999.00
+                  category:
+                    type: string
+                    example: 手机
+                  brand:
+                    type: string
+                    example: Apple
+                  stock:
+                    type: integer
+                    example: 50
+                  images:
+                    type: array
+                    items:
+                      type: string
+                    example:
+                      - http://example.com/images/iphone15_1.jpg
+                      - http://example.com/images/iphone15_2.jpg
+                  specifications:
+                    type: object
+                    properties:
+                      screen_size:
+                        type: string
+                        example: 6.1英寸
+                      storage:
+                        type: string
+                        example: 256GB
+                      color:
+                        type: string
+                        example: 深空黑色
+                  created_at:
+                    type: string
+                    format: date-time
+                    example: 2023-09-15T10:00:00Z
+        '404':
+          description: 商品不存在
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: 商品不存在
+
+    put:
+      summary: 更新商品信息
+      description: 更新指定商品的信息
+      parameters:
+        - name: product_id
+          in: path
+          required: true
+          schema:
+            type: integer
+          description: 商品ID
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  example: iPhone 15 Pro Max
+                price:
+                  type: number
+                  format: float
+                  example: 8999.00
+                stock:
+                  type: integer
+                  example: 30
+                description:
+                  type: string
+                  example: 更新后的商品描述
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: 商品信息更新成功
+        '404':
+          description: 商品不存在
+
+  /api/products:
+    post:
+      summary: 创建商品
+      description: 创建新的商品
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+                - price
+                - category
+              properties:
+                name:
+                  type: string
+                  description: 商品名称
+                  example: iPhone 15
+                price:
+                  type: number
+                  format: float
+                  description: 商品价格
+                  example: 5999.00
+                category:
+                  type: string
+                  description: 商品分类
+                  example: 手机
+                description:
+                  type: string
+                  description: 商品描述
+                  example: 全新iPhone 15，性能强劲
+                stock:
+                  type: integer
+                  description: 库存数量
+                  example: 100
+                brand:
+                  type: string
+                  description: 品牌
+                  example: Apple
+      responses:
+        '201':
+          description: 创建成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  product_id:
+                    type: integer
+                    example: 1002
+                  name:
+                    type: string
+                    example: iPhone 15
+                  price:
+                    type: number
+                    format: float
+                    example: 5999.00
+                  category:
+                    type: string
+                    example: 手机
+                  stock:
+                    type: integer
+                    example: 100
+                  created_at:
+                    type: string
+                    format: date-time
+                    example: 2023-11-14T10:30:00Z
+        '400':
+          description: 请求参数错误
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: 商品名称不能为空

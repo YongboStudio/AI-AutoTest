@@ -1,0 +1,6 @@
+测试场景：用户登录功能
+步骤1：打开登录页面 http://example.com/login
+步骤2：输入用户名 "test_user"
+步骤3：输入密码 "test_password"
+步骤4：点击登录按钮
+预期结果：成功登录并跳转到首页，页面显示 "欢迎, test_user"

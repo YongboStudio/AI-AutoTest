@@ -1,0 +1,44 @@
+# Robot Test Automation Agent 配置文件
+
+system:
+  project_path: "./test_project"
+  output_dir: "./output"
+  log_level: "INFO"
+  max_retry_attempts: 3
+
+ai_model:
+  api_url: "https://ark.cn-beijing.volces.com/v1/chat/completions"
+  api_key: ""  # 从环境变量 AI_MODEL_API_KEY 读取
+  model: "default"
+  timeout: 30
+  max_retries: 3
+
+resource_manager:
+  api_doc_patterns:
+    - "**/*.json"
+    - "**/*.yaml"
+    - "**/api_docs/**/*.md"
+  keyword_patterns:
+    - "**/*.robot"
+    - "**/keywords/**/*.py"
+  cache_enabled: true
+  cache_ttl: 3600
+
+execution:
+  robot_options:
+    - "--outputdir"
+    - "./output"
+    - "--loglevel"
+    - "DEBUG"
+
+message_bus:
+  type: "in_memory"
+  queue_size: 100
+
+logging:
+  main_agent_log: "./logs/main_agent.log"
+  execution_agent_log: "./logs/execution_agent.log"
+  analysis_agent_log: "./logs/analysis_agent.log"
+  repair_agent_log: "./logs/repair_agent.log"
+  rotation: "daily"
+  retention_days: 30

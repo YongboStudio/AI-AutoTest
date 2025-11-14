@@ -1,0 +1,39 @@
+[project]
+name = "deepagent-autotest"
+version = "0.1.0"
+description = "Robot Test Automation Agent - AI-powered test automation system"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "deepagents>=0.2.5",
+    "requests>=2.32.5",
+    "robotframework>=7.0",
+    "pyyaml>=6.0",
+    "jinja2>=3.1",
+    "robotframework-seleniumlibrary>=6.8.0",
+]
+
+
+# 默认使用腾讯云源，加速依赖安装
+[[tool.uv.index]]
+url = "https://mirrors.cloud.tencent.com/pypi/simple"
+name = "tencent"
+default = true
+
+# 备用：阿里云源
+[[tool.uv.index]]
+url = "https://mirrors.aliyun.com/pypi/simple"
+name = "aliyun"
+default = false
+
+# 备用：清华源
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+name = "tsinghua"
+default = false
+
+# 官方 PyPI 源
+[[tool.uv.index]]
+url = "https://pypi.org/simple"
+name = "pypi"
+default = false
